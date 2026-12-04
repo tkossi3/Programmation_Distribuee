@@ -20,7 +20,7 @@
             <scope>provided</scope>
         </dependency>
         <dependency>
-            <groupId>com.mycompany</groupId>
+            <groupId>tg.enp.dad</groupId>
             <artifactId>boutique</artifactId>
             <version>1.0-SNAPSHOT</version>
         </dependency>

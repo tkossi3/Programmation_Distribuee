@@ -46,8 +46,8 @@ public class ProduitResource {
                 .build();
     }
     
-    @Path("/{id}")
     @DELETE
+    @Path("/{id}")
     public void supprimer(@PathParam("id") Long id) {
         this.service.supprimer(id);
     }

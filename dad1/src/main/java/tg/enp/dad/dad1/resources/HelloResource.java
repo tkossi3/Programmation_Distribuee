@@ -4,9 +4,10 @@
  */
 package tg.enp.dad.dad1.resources;
 
-import jakarta.ws.rs.GET;
+import jakarta.ws.rs.FormParam;
+import jakarta.ws.rs.HeaderParam;
 import jakarta.ws.rs.Path;
-import jakarta.ws.rs.QueryParam;
+import jakarta.ws.rs.POST;
 
 /**
  *
@@ -15,9 +16,11 @@ import jakarta.ws.rs.QueryParam;
 @Path("/hello")
 public class HelloResource {
     
-    @GET
-    public String saluer(@QueryParam("n")String nom, @QueryParam("p")String prenom) {
-        return "Bonjour " + nom + " " + prenom + ", je suis Kossivi Tine.";
+    @POST
+    public String saluer(@FormParam("n") String nom, @FormParam("p") String prenom,
+            @HeaderParam("User-Agent") String client) {
+        return "Bonjour " + nom + " " + prenom + ", je suis Kossivi Tine. Clent = " +
+                client + ".";
     }
     
 }
