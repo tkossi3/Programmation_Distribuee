@@ -4,6 +4,7 @@
  */
 package tg.enp.dad.boutique.client;
 
+import jakarta.ws.rs.ProcessingException;
 import jakarta.ws.rs.client.ClientBuilder;
 import jakarta.ws.rs.client.Entity;
 import jakarta.ws.rs.core.GenericType;
@@ -12,6 +13,11 @@ import jakarta.ws.rs.core.Response;
 import java.util.Collections;
 import java.util.List;
 import tg.enp.dad.boutique.Client;
+import tg.enp.dad.boutique.client.exception.BoutiqueClientException;
+import tg.enp.dad.boutique.client.exception.DonneeInvalideException;
+import tg.enp.dad.boutique.client.exception.ErreurServeurException;
+import tg.enp.dad.boutique.client.exception.RessourceIntrouvableException;
+import tg.enp.dad.boutique.client.exception.ServeurInjoignableException;
 
 /**
  *
@@ -34,71 +40,94 @@ public class ClientClient {
         return instance;
     }
     
-    public void ajouter(Client p) {
-        Response response = client.target(URL)
-                .path("/produit")
-                .request()
-                .post(Entity.entity(p, MediaType.APPLICATION_JSON));
-        if (response.getStatus() != 200) {
-            System.out.println("Error : " + response.getStatus());
+    public void ajouter(Client p) throws BoutiqueClientException {
+        try (Response response = client.target(URL)
+                    .path("/produit")
+                    .request()
+                    .post(Entity.entity(p, MediaType.APPLICATION_JSON))) {
+            verifierReponse(response);
+        } catch (ProcessingException e) {
+            throw new ServeurInjoignableException(e);
         }
     }
     
-    public void modifier(Client p) {
-        Response response = client.target(URL)
+    public void modifier(Client p) throws BoutiqueClientException {
+        try (Response response = client.target(URL)
                 .path("/produit")
                 .request()
-                .put(Entity.entity(p, MediaType.APPLICATION_JSON));
-        if (response.getStatus() != 200) {
-            System.out.println("Error : " + response.getStatus());
+                .put(Entity.entity(p, MediaType.APPLICATION_JSON))) {
+            verifierReponse(response);
+        } catch (ProcessingException e) {
+            throw new ServeurInjoignableException(e);
         }
     }
     
-    public Client trouver(long id) {
-        Response response = client.target(URL)
+    public Client trouver(long id) throws BoutiqueClientException {
+        try (Response response = client.target(URL)
                 .path("/produit/{id}")
                 .resolveTemplate("id", id)
                 .request(MediaType.APPLICATION_JSON)
-                .get();
-        if (response.getStatus() == Response.Status.OK.getStatusCode()) {
+                .get()) {
+            verifierReponse(response);
             return response.readEntity(Client.class);
+        } catch (ProcessingException e) {
+            throw new ServeurInjoignableException(e);
         }
-        return null;
     }
     
-    public void supprimer(long id) {
-        Response response = client.target(URL)
+    public void supprimer(long id) throws BoutiqueClientException {
+        try (Response response = client.target(URL)
                 .path("/produit/{id}")
                 .resolveTemplate("id", id)
                 .request()
-                .delete();
-        if (response.getStatus() != 200) {
-            System.out.println("Error : " + response.getStatus());
+                .delete()) {
+            verifierReponse(response);
+        } catch (ProcessingException e) {
+            throw new ServeurInjoignableException(e);
         }
     }
     
-    public List<Client> lister() {
-        Response response = client.target(URL)
+    public List<Client> lister() throws BoutiqueClientException {
+        try (Response response = client.target(URL)
                 .path("/produit")
                 .request(MediaType.APPLICATION_JSON)
-                .get();
-        if (response.getStatus() == Response.Status.OK.getStatusCode()) {
+                .get()) {
+            verifierReponse(response);
             return response.readEntity(new GenericType<List<Client>>() {});
+        } catch (ProcessingException e) {
+            throw new ServeurInjoignableException(e);
         }
-        System.out.println("Error : " + response.getStatus());
-        return Collections.EMPTY_LIST;
     }
     
-    public long compter() {
-        Response response = client.target(URL)
-                .path("/produit/compter")
-                .request(MediaType.TEXT_PLAIN)
-                .get();
-        if (response.getStatus() == Response.Status.OK.getStatusCode()) {
+    public long compter() throws BoutiqueClientException {
+        try (Response response = client.target(URL)
+                .path("/produit")
+                .request(MediaType.APPLICATION_JSON)
+                .get()) {
+            verifierReponse(response);
             return response.readEntity(long.class);
+        } catch (ProcessingException e) {
+            throw new ServeurInjoignableException(e);
         }
-        System.out.println("Error : " + response.getStatus());
-        return 0L;
+    }
+    
+    private void verifierReponse(Response response) throws BoutiqueClientException {
+        int status = response.getStatus();
+        if (status >= 200 && status < 300) {
+            return;
+        }
+
+        String detail = response.hasEntity() ? response.readEntity(String.class).trim() : "";
+
+        switch (status) {
+            case 400, 409 -> throw new DonneeInvalideException(
+                    detail.isEmpty() ? "Les données envoyées sont invalides." : detail);
+            
+            case 404 -> throw new RessourceIntrouvableException(
+                    detail.isEmpty() ? "Le produit demandé n'existe pas." : detail);
+            
+            default -> throw new ErreurServeurException(status, detail);
+        }
     }
     
 }
