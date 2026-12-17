@@ -3,6 +3,7 @@ tg/enp/dad/boutique/ProduitAchete.class
 tg/enp/dad/boutique/LocalDateAdapter.class
 tg/enp/dad/boutique/Personne.class
 tg/enp/dad/boutique/Client.class
+tg/enp/dad/boutique/Meteo.class
 tg/enp/dad/boutique/Categorie.class
 tg/enp/dad/boutique/service/CategorieService.class
 tg/enp/dad/boutique/service/ProduitAcheteService.class

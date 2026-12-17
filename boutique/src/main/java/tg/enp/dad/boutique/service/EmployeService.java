@@ -17,6 +17,7 @@ public class EmployeService {
     
     private List<Employe> listesEmployes;
     private static EmployeService instance;
+    private int compteurId = 1;
     
     private EmployeService() {
         this.listesEmployes = new ArrayList<>();
@@ -30,10 +31,13 @@ public class EmployeService {
     }
     
     public void ajouter(Employe employe) {
+        if (employe.getId() == 0) {
+            employe.setId(compteurId++);
+        }
         listesEmployes.add(employe);
     }
     
-    public Employe modifier(long id, String nom, String prenom, LocalDate dateNaissance) {
+    public Employe modifier(Integer id, String nom, String prenom, LocalDate dateNaissance) {
         Employe employe = trouver(id);
         if (employe != null) {
             employe.setNom(nom);
@@ -57,7 +61,7 @@ public class EmployeService {
         }
     }
     
-    public Employe trouver(long id) {
+    public Employe trouver(Integer id) {
         Employe employe = new Employe();
         try {
             for (Employe em : listesEmployes) {
@@ -71,7 +75,7 @@ public class EmployeService {
         return employe;
     }
     
-    public void supprimer(long id) {
+    public void supprimer(Integer id) {
         Employe employe = trouver(id);
         if (employe != null && this.listesEmployes.contains(employe)) {
             this.listesEmployes.remove(employe);

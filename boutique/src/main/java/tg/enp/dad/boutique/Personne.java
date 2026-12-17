@@ -13,7 +13,7 @@ import java.util.Objects;
  */
 public abstract class Personne implements Serializable {
     
-    protected long id;
+    protected Integer id;
     protected String nom;
     protected String prenom;
     
@@ -21,13 +21,13 @@ public abstract class Personne implements Serializable {
         
     }
     
-    public Personne(long id, String nom, String prenom) {
+    public Personne(Integer id, String nom, String prenom) {
         this.id = id;
         this.nom = nom;
         this.prenom = prenom;
     }
     
-    public long getId() {
+    public Integer getId() {
         return id;
     }
     
@@ -39,7 +39,7 @@ public abstract class Personne implements Serializable {
         return prenom;
     }
     
-    public void setId(long id) {
+    public void setId(Integer id) {
         this.id = id;
     }
     

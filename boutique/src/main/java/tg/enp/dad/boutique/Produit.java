@@ -20,7 +20,7 @@ import java.util.Objects;
 @XmlAccessorType(XmlAccessType.FIELD)
 public class Produit implements Serializable {
     
-    private long id;
+    private Integer id;
     private String libelle;
     private double prixUnitaire;
     
@@ -32,7 +32,7 @@ public class Produit implements Serializable {
         
     }
     
-    public Produit(long id, String libelle, double prixUnitaire, LocalDate datePeremption, Categorie categorie) {
+    public Produit(Integer id, String libelle, double prixUnitaire, LocalDate datePeremption, Categorie categorie) {
         this.id = id;
         this.libelle = libelle;
         this.prixUnitaire = prixUnitaire;
@@ -40,14 +40,14 @@ public class Produit implements Serializable {
         this.categorie = categorie;
     }
     
-    public Produit(long id, String libelle, double prixUnitaire, LocalDate datePeremption) {
+    public Produit(Integer id, String libelle, double prixUnitaire, LocalDate datePeremption) {
         this.id = id;
         this.libelle = libelle;
         this.prixUnitaire = prixUnitaire;
         this.datePeremption = datePeremption;
     }
     
-    public long getId() {
+    public Integer getId() {
         return id;
     }
     
@@ -67,7 +67,7 @@ public class Produit implements Serializable {
         return categorie;
     }
     
-    public void setId(long id) {
+    public void setId(Integer id) {
         this.id = id;
     }
     

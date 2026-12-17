@@ -16,6 +16,7 @@ public class ClientService {
     
     private List<Client> listesClients;
     private static ClientService instance;
+    private int compteurId = 1;
     
     private ClientService() {
         this.listesClients = new ArrayList<>();
@@ -29,10 +30,13 @@ public class ClientService {
     }
     
     public void ajouter(Client client) {
+        if (client.getId() == 0) {
+            client.setId(compteurId++);
+        }
         listesClients.add(client);
     }
     
-    public Client modifier(long id, String nom, String prenom) {
+    public Client modifier(Integer id, String nom, String prenom) {
         Client client = trouver(id);
         if (client != null) {
             client.setNom(nom);
@@ -55,7 +59,7 @@ public class ClientService {
         }
     }
     
-    public Client trouver(long id) {
+    public Client trouver(Integer id) {
         Client client = new Client();
         try {
             for (Client cl : listesClients) {
@@ -69,7 +73,7 @@ public class ClientService {
         return client;
     }
     
-    public void supprimer(long id) {
+    public void supprimer(Integer id) {
         Client client = trouver(id);
         if (client != null && this.listesClients.contains(client)) {
             listesClients.remove(client);

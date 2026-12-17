@@ -14,7 +14,7 @@ public class Client extends Personne {
         super();
     }
     
-    public Client(long id, String nom, String prenom) {
+    public Client(Integer id, String nom, String prenom) {
         super(id, nom, prenom);
     }
 

@@ -17,6 +17,7 @@ public class CategorieService {
     
     private List<Categorie> listesCategories;
     private static CategorieService instance;
+    private int compteurId = 1;
     
     private CategorieService() {
         listesCategories = new ArrayList<>();
@@ -30,6 +31,9 @@ public class CategorieService {
     }
     
     public void ajouter(Categorie categorie) {
+        if (categorie.getId() == 0) {
+            categorie.setId(compteurId++);
+        }
         listesCategories.add(categorie);
     }
     
@@ -61,7 +65,7 @@ public class CategorieService {
         Categorie categorie = new Categorie();
         try {
             for (Categorie c : listesCategories) {
-                if (Objects.equals(c.getID(), id)) {
+                if (Objects.equals(c.getId(), id)) {
                     categorie = c;
                 }
             }

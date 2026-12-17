@@ -27,7 +27,7 @@ public class Categorie implements Serializable {
         this.description = description;
     }
     
-    public Integer getID() {
+    public Integer getId() {
         return id;
     }
     

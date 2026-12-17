@@ -20,6 +20,7 @@ public class AchatService {
     
     private List<Achat> listesAchats;
     private static AchatService instance;
+    private int compteurId = 1;
     
     private AchatService() {
         this.listesAchats = new ArrayList<>();
@@ -33,10 +34,13 @@ public class AchatService {
     }
     
     public void ajouter(Achat achat) {
+        if (achat.getId() == 0) {
+            achat.setId(compteurId++);
+        }
         listesAchats.add(achat);
     }
     
-    public Achat modifier(long id, LocalDateTime dateAchat, double remise, Client client, Employe employe, List<ProduitAchete> produitAchetes) {
+    public Achat modifier(Integer id, LocalDateTime dateAchat, double remise, Client client, Employe employe, List<ProduitAchete> produitAchetes) {
         Achat achat = trouver(id);
         if (achat != null) {
             achat.setDateAchat(dateAchat);
@@ -62,7 +66,7 @@ public class AchatService {
         }
     }
     
-    public Achat trouver(long id) {
+    public Achat trouver(Integer id) {
         Achat achat = new Achat();
         try {
             for (Achat ac : listesAchats) {
@@ -76,7 +80,7 @@ public class AchatService {
         return achat;
     }
     
-    public void supprimer(long id) {
+    public void supprimer(Integer id) {
         Achat achat = trouver(id);
         if (achat != null && this.listesAchats.contains(achat)) {
             listesAchats.remove(achat);

@@ -30,7 +30,7 @@ public class ProduitAcheteService {
         return instance;
     }
     
-    public ProduitAchete creerProduitAchete(long idProduit, long idAchat, double remise){
+    public ProduitAchete creerProduitAchete(Integer idProduit, Integer idAchat, double remise){
         Produit produit =  ProduitService.getInstance().trouver(idProduit);
         Achat achat = AchatService.getInstance().trouver(idAchat);
         ProduitAchete produitAchete = new ProduitAchete(remise, produit, achat);
@@ -55,7 +55,7 @@ public class ProduitAcheteService {
         }
     }
     
-    public ProduitAchete trouver(long idProduit, long idAchat) {
+    public ProduitAchete trouver(Integer idProduit, Integer idAchat) {
         ProduitAchete produitAchete = new ProduitAchete();
         try {
             for (ProduitAchete p : listesProduitAchetes) {
@@ -69,7 +69,7 @@ public class ProduitAcheteService {
         return produitAchete;
     }
     
-    public void supprimer(long idProduit, long idAchat) {
+    public void supprimer(Integer idProduit, Integer idAchat) {
         ProduitAchete produitAchete = trouver(idProduit, idAchat);
         if (produitAchete != null && this.listesProduitAchetes.contains(produitAchete)) {
             listesProduitAchetes.remove(produitAchete);

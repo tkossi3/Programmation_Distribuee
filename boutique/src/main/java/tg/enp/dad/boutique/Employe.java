@@ -18,7 +18,7 @@ public class Employe extends Personne {
         super();
     }
     
-    public Employe(long id, String nom, String prenom, LocalDate dateNaissance) {
+    public Employe(Integer id, String nom, String prenom, LocalDate dateNaissance) {
         super(id, nom, prenom);
         this.dateNaissance = dateNaissance;
     }

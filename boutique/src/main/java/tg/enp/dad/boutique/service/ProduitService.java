@@ -19,6 +19,7 @@ public class ProduitService {
     
     private List<Produit> listesProduits;
     private static ProduitService instance;
+    private int compteurId = 1;
     
     private ProduitService() {
         this.listesProduits = new ArrayList<>();
@@ -32,10 +33,13 @@ public class ProduitService {
     }
     
     public void ajouter(Produit produit) {
+        if (produit.getId() == 0) {
+            produit.setId(compteurId++);
+        }
         listesProduits.add(produit);
     }
     
-    public Produit modifier(long id, String libelle, double prixUnitaire, LocalDate datePeremption, Categorie categorie) {
+    public Produit modifier(Integer id, String libelle, double prixUnitaire, LocalDate datePeremption, Categorie categorie) {
         Produit produit = trouver(id);
         if (produit != null) {
             produit.setLibelle(libelle);
@@ -60,7 +64,7 @@ public class ProduitService {
         }
     }
     
-    public Produit trouver(long id) {
+    public Produit trouver(Integer id) {
         Produit produit = new Produit();
         try {
             for (Produit p : listesProduits) {
@@ -74,7 +78,7 @@ public class ProduitService {
         return produit;
     }
     
-    public void supprimer(long id) {
+    public void supprimer(Integer id) {
         Produit produit = trouver(id);
         if (produit != null && this.listesProduits.contains(produit)) {
             listesProduits.remove(produit);
