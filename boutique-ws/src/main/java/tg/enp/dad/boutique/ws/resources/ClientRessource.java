@@ -22,6 +22,7 @@ import tg.enp.dad.boutique.service.ClientService;
  *
  * @author tkossi
  */
+@Path("/client")
 public class ClientRessource {
     
     private ClientService service = ClientService.getInstance();

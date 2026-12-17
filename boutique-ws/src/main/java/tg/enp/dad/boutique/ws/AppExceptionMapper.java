@@ -4,6 +4,7 @@
  */
 package tg.enp.dad.boutique.ws;
 
+import jakarta.ws.rs.WebApplicationException;
 import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
 import jakarta.ws.rs.ext.ExceptionMapper;
@@ -22,9 +23,18 @@ public class AppExceptionMapper implements ExceptionMapper<Exception> {
     
     @Override
     public Response toResponse(Exception e) {
+        if (e instanceof WebApplicationException wae) {
+            return wae.getResponse();
+        }
+
         LOGGER.log(Level.SEVERE, e.getMessage(), e);
+
+        String message = (e.getMessage() != null && !e.getMessage().isBlank())
+                ? e.getMessage()
+                : "Erreur interne : " + e.getClass().getSimpleName();
+
         return Response.status(Response.Status.INTERNAL_SERVER_ERROR)
-                .entity(e)
+                .entity(message)
                 .type(MediaType.TEXT_PLAIN)
                 .build();
     }

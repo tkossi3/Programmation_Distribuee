@@ -22,6 +22,7 @@ import tg.enp.dad.boutique.service.ProduitAcheteService;
  *
  * @author tkossi
  */
+@Path("/produit-achete")
 public class ProduitAcheteResource {
     
     private ProduitAcheteService service = ProduitAcheteService.getInstance();

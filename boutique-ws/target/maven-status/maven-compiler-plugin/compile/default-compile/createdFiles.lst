@@ -1,3 +1,8 @@
 tg/enp/dad/boutique/ws/resources/ProduitResource.class
+tg/enp/dad/boutique/ws/resources/AchatResource.class
+tg/enp/dad/boutique/ws/resources/EmployeResource.class
+tg/enp/dad/boutique/ws/resources/CategorieResource.class
 tg/enp/dad/boutique/ws/AppConfiguration.class
 tg/enp/dad/boutique/ws/AppExceptionMapper.class
+tg/enp/dad/boutique/ws/resources/ClientRessource.class
+tg/enp/dad/boutique/ws/resources/ProduitAcheteResource.class

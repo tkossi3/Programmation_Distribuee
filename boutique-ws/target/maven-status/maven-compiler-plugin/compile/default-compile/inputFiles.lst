@@ -1,3 +1,8 @@
 /home/tkossi/NetBeansProjects/boutique-ws/src/main/java/tg/enp/dad/boutique/ws/AppConfiguration.java
 /home/tkossi/NetBeansProjects/boutique-ws/src/main/java/tg/enp/dad/boutique/ws/AppExceptionMapper.java
+/home/tkossi/NetBeansProjects/boutique-ws/src/main/java/tg/enp/dad/boutique/ws/resources/AchatResource.java
+/home/tkossi/NetBeansProjects/boutique-ws/src/main/java/tg/enp/dad/boutique/ws/resources/CategorieResource.java
+/home/tkossi/NetBeansProjects/boutique-ws/src/main/java/tg/enp/dad/boutique/ws/resources/ClientRessource.java
+/home/tkossi/NetBeansProjects/boutique-ws/src/main/java/tg/enp/dad/boutique/ws/resources/EmployeResource.java
+/home/tkossi/NetBeansProjects/boutique-ws/src/main/java/tg/enp/dad/boutique/ws/resources/ProduitAcheteResource.java
 /home/tkossi/NetBeansProjects/boutique-ws/src/main/java/tg/enp/dad/boutique/ws/resources/ProduitResource.java

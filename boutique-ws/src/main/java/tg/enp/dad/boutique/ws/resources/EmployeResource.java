@@ -22,6 +22,7 @@ import tg.enp.dad.boutique.service.EmployeService;
  *
  * @author tkossi
  */
+@Path("/employe")
 public class EmployeResource {
     
     private EmployeService service = EmployeService.getInstance();
