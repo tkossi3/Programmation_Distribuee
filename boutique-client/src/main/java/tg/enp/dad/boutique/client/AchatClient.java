@@ -43,7 +43,7 @@ public class AchatClient {
     
     public void ajouter(Achat a) throws BoutiqueClientException {
         try (Response response = client.target(URL)
-                    .path("/produit")
+                    .path("/achat")
                     .request()
                     .post(Entity.entity(a, MediaType.APPLICATION_JSON))) {
             verifierReponse(response);
@@ -54,7 +54,7 @@ public class AchatClient {
     
     public void modifier(Achat a) throws BoutiqueClientException {
         try (Response response = client.target(URL)
-                .path("/produit")
+                .path("/achat")
                 .request()
                 .put(Entity.entity(a, MediaType.APPLICATION_JSON))) {
             verifierReponse(response);
@@ -65,7 +65,7 @@ public class AchatClient {
     
     public Achat trouver(long id) throws BoutiqueClientException {
         try (Response response = client.target(URL)
-                .path("/produit/{id}")
+                .path("/achat/{id}")
                 .resolveTemplate("id", id)
                 .request(MediaType.APPLICATION_JSON)
                 .get()) {
@@ -78,7 +78,7 @@ public class AchatClient {
     
     public void supprimer(long id) throws BoutiqueClientException {
         try (Response response = client.target(URL)
-                .path("/produit/{id}")
+                .path("/achat/{id}")
                 .resolveTemplate("id", id)
                 .request()
                 .delete()) {
@@ -90,7 +90,7 @@ public class AchatClient {
     
     public List<Achat> lister() throws BoutiqueClientException {
         try (Response response = client.target(URL)
-                .path("/produit")
+                .path("/achat")
                 .request(MediaType.APPLICATION_JSON)
                 .get()) {
             verifierReponse(response);
@@ -102,7 +102,7 @@ public class AchatClient {
     
     public long compter() throws BoutiqueClientException {
         try (Response response = client.target(URL)
-                .path("/produit")
+                .path("/achat/compter")
                 .request(MediaType.APPLICATION_JSON)
                 .get()) {
             verifierReponse(response);
@@ -125,7 +125,7 @@ public class AchatClient {
                     detail.isEmpty() ? "Les données envoyées sont invalides." : detail);
             
             case 404 -> throw new RessourceIntrouvableException(
-                    detail.isEmpty() ? "Le produit demandé n'existe pas." : detail);
+                    detail.isEmpty() ? "Le achat demandé n'existe pas." : detail);
             
             default -> throw new ErreurServeurException(status, detail);
         }

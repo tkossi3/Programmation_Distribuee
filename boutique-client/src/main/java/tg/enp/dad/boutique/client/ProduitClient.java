@@ -102,7 +102,7 @@ public class ProduitClient {
     
     public long compter() throws BoutiqueClientException {
         try (Response response = client.target(URL)
-                .path("/produit")
+                .path("/produit/compter")
                 .request(MediaType.APPLICATION_JSON)
                 .get()) {
             verifierReponse(response);

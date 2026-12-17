@@ -44,7 +44,7 @@ public class EmployeClient {
     
     public void ajouter(Employe em) throws BoutiqueClientException {
         try (Response response = client.target(URL)
-                    .path("/produit")
+                    .path("/employe")
                     .request()
                     .post(Entity.entity(em, MediaType.APPLICATION_JSON))) {
             verifierReponse(response);
@@ -55,7 +55,7 @@ public class EmployeClient {
     
     public void modifier(Employe em) throws BoutiqueClientException {
         try (Response response = client.target(URL)
-                .path("/produit")
+                .path("/employe")
                 .request()
                 .put(Entity.entity(em, MediaType.APPLICATION_JSON))) {
             verifierReponse(response);
@@ -66,7 +66,7 @@ public class EmployeClient {
     
     public Employe trouver(long id) throws BoutiqueClientException {
         try (Response response = client.target(URL)
-                .path("/produit/{id}")
+                .path("/employe/{id}")
                 .resolveTemplate("id", id)
                 .request(MediaType.APPLICATION_JSON)
                 .get()) {
@@ -79,7 +79,7 @@ public class EmployeClient {
     
     public void supprimer(long id) throws BoutiqueClientException {
         try (Response response = client.target(URL)
-                .path("/produit/{id}")
+                .path("/employe/{id}")
                 .resolveTemplate("id", id)
                 .request()
                 .delete()) {
@@ -91,7 +91,7 @@ public class EmployeClient {
     
     public List<Employe> lister() throws BoutiqueClientException {
         try (Response response = client.target(URL)
-                .path("/produit")
+                .path("/employe")
                 .request(MediaType.APPLICATION_JSON)
                 .get()) {
             verifierReponse(response);
@@ -103,7 +103,7 @@ public class EmployeClient {
     
     public long compter() throws BoutiqueClientException {
         try (Response response = client.target(URL)
-                .path("/produit")
+                .path("/employe/compter")
                 .request(MediaType.APPLICATION_JSON)
                 .get()) {
             verifierReponse(response);
@@ -126,7 +126,7 @@ public class EmployeClient {
                     detail.isEmpty() ? "Les données envoyées sont invalides." : detail);
             
             case 404 -> throw new RessourceIntrouvableException(
-                    detail.isEmpty() ? "Le produit demandé n'existe pas." : detail);
+                    detail.isEmpty() ? "Le employe demandé n'existe pas." : detail);
             
             default -> throw new ErreurServeurException(status, detail);
         }
