@@ -63,7 +63,7 @@ public class CategorieClient {
         }
     }
     
-    public Categorie trouver(long id) throws BoutiqueClientException {
+    public Categorie trouver(Integer id) throws BoutiqueClientException {
         try (Response response = client.target(URL)
                 .path("/categorie/{id}")
                 .resolveTemplate("id", id)
@@ -76,7 +76,7 @@ public class CategorieClient {
         }
     }
     
-    public void supprimer(long id) throws BoutiqueClientException {
+    public void supprimer(Integer id) throws BoutiqueClientException {
         try (Response response = client.target(URL)
                 .path("/categorie/{id}")
                 .resolveTemplate("id", id)

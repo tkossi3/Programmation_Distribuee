@@ -31,7 +31,7 @@ public class CategorieService {
     }
     
     public void ajouter(Categorie categorie) {
-        if (categorie.getId() == 0) {
+        if (categorie.getId() == null || categorie.getId() == 0) {
             categorie.setId(compteurId++);
         }
         listesCategories.add(categorie);

@@ -16,7 +16,7 @@ import java.util.Objects;
  */
 public class Achat implements Serializable {
 
-    private long id;
+    private Integer id;
     private LocalDateTime dateAchat;
     private double remise;
     private Client client;
@@ -27,7 +27,7 @@ public class Achat implements Serializable {
 
     }
 
-    public Achat(long id, LocalDateTime dateAchat, double remise, Client client, Employe employe, List<ProduitAchete> produitAchetes) {
+    public Achat(Integer id, LocalDateTime dateAchat, double remise, Client client, Employe employe, List<ProduitAchete> produitAchetes) {
         this.id = id;
         this.dateAchat = dateAchat;
         this.remise = remise;
@@ -58,7 +58,7 @@ public class Achat implements Serializable {
         return total - this.getRemiseTotal();
     }
 
-    public long getId() {
+    public Integer getId() {
         return id;
     }
 
@@ -82,7 +82,7 @@ public class Achat implements Serializable {
         return produitAchetes;
     }
 
-    public void setId(long id) {
+    public void setId(Integer id) {
         this.id = id;
     }
 

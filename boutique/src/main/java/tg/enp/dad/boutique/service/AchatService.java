@@ -34,7 +34,7 @@ public class AchatService {
     }
     
     public void ajouter(Achat achat) {
-        if (achat.getId() == 0) {
+        if (achat.getId() == null || achat.getId() == 0) {
             achat.setId(compteurId++);
         }
         listesAchats.add(achat);

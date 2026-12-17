@@ -64,7 +64,7 @@ public class EmployeClient {
         }
     }
     
-    public Employe trouver(long id) throws BoutiqueClientException {
+    public Employe trouver(Integer id) throws BoutiqueClientException {
         try (Response response = client.target(URL)
                 .path("/employe/{id}")
                 .resolveTemplate("id", id)
@@ -77,7 +77,7 @@ public class EmployeClient {
         }
     }
     
-    public void supprimer(long id) throws BoutiqueClientException {
+    public void supprimer(Integer id) throws BoutiqueClientException {
         try (Response response = client.target(URL)
                 .path("/employe/{id}")
                 .resolveTemplate("id", id)

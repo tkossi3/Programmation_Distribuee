@@ -33,7 +33,7 @@ public class ProduitService {
     }
     
     public void ajouter(Produit produit) {
-        if (produit.getId() == 0) {
+        if (produit.getId() == null || produit.getId() == 0) {
             produit.setId(compteurId++);
         }
         listesProduits.add(produit);

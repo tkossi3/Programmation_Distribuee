@@ -30,7 +30,7 @@ public class ClientService {
     }
     
     public void ajouter(Client client) {
-        if (client.getId() == 0) {
+        if (client.getId() == null || client.getId() == 0) {
             client.setId(compteurId++);
         }
         listesClients.add(client);

@@ -31,7 +31,7 @@ public class EmployeService {
     }
     
     public void ajouter(Employe employe) {
-        if (employe.getId() == 0) {
+        if (employe.getId() == null || employe.getId() == 0) {
             employe.setId(compteurId++);
         }
         listesEmployes.add(employe);
