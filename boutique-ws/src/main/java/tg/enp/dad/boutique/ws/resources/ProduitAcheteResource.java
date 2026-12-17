@@ -45,14 +45,14 @@ public class ProduitAcheteResource {
     
     @DELETE
     @Path("/{id}/{id}")
-    public void supprimer(@PathParam("id") long idP, @PathParam("id") long idA) {
+    public void supprimer(@PathParam("id") Integer idP, @PathParam("id") Integer idA) {
         this.service.supprimer(idP, idA);
     }
     
     @GET
     @Path("/{id}/{id}")
     @Produces({MediaType.APPLICATION_JSON, MediaType.APPLICATION_XML})
-    public Response trouver(@PathParam("id") long idP, @PathParam("id") long idA) {
+    public Response trouver(@PathParam("id") Integer idP, @PathParam("id") Integer idA) {
         ProduitAchete pa = this.service.trouver(idP, idP);
         if (pa == null) {
             return Response.status(Response.Status.NOT_FOUND)
